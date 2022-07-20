@@ -22,4 +22,5 @@ function toHex($img) : string {
 }
 foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator(".")) as $fileInfo)
 	if(strtolower($fileInfo->getExtension()) === "png")
-		file_put_contents($fileInfo->getBasename().".txt",toHex(imagecreatefrompng($fileInfo->getBasename())));```
+		file_put_contents($fileInfo->getBasename().".txt",toHex(imagecreatefrompng($fileInfo->getBasename())));
+```
