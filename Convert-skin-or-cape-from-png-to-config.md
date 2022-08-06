@@ -20,7 +20,7 @@ function toHex($img) : string {
 	@imagedestroy($img);
 	return bin2hex($bytes);
 }
-foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator(".")) as $fileInfo)
+foreach(new IteratorIterator(new DirectoryIterator(".")) as $fileInfo)
 	if(strtolower($fileInfo->getExtension()) === "png")
 		file_put_contents($fileInfo->getBasename().".txt",toHex(imagecreatefrompng($fileInfo->getBasename())));
 ```
