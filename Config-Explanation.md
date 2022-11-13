@@ -39,7 +39,7 @@ BossName:
     fireRangeMax: 10
     speed: 1
     attackRate: 10 # in ticks
-    attackDamage: 2 # base damage, no. of half hearts, scaled by speed just like any other projectile
+    attackDamage: 2 # base damage, no. of half hearts, (For PM < 4.11 damage is scaled by speed just like any other projectile, damage no longer scaled in PM 4.11)
     explodeRadius: 0 # explodes whenever it hits entity/block if more than 0
     explodeDestroyBlocks: false # USE WITH CAUTION
     health: 1
