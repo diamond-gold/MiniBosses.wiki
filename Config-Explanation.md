@@ -9,6 +9,7 @@ BossName:
   range: 10 # no. of blocks to stay in from spawn position, if exceeded will teleport back to spawn and heal to full health
   attackDamage: 1 # no. of half hearts
   attackRate: 10 # in ticks
+  attackRange: 1.5 # players will take damage within range
   speed: 1
   drops: 1;0;1;;100 2;0;1;;50 3;0;1;;25 # in the format: ID;Damage;Count;NBT hex/json;DropChance(1-100),space separate items
   respawnTime: 100 # in ticks, if negative Boss will not respawn automatically
@@ -79,5 +80,5 @@ BossName:
     commands: [] # recommended override, if not minion will execute same commands in Boss
     topRewards: [] # recommended override, if not minion will give same rewards as Boss
     minions: [] # recommended override to prevent minion spawning minion disaster
-  displayHealth: "" # As of 1.19, this only works for player. {HEALTH} => health value , {MAX_HEALTH} => maxHealth , {BAR} => health bar, example: "{HEALTH}/{MAX_HEALTH} {BAR}"
+  displayHealth: "" # As of 1.19, this only works for minecraft:player. {HEALTH} => health value , {MAX_HEALTH} => maxHealth , {BAR} => health bar, example: "{HEALTH}/{MAX_HEALTH} {BAR}"
   movesByJumping: false # if true, boss will jump (jumpStrength) when it moves (like slime), configuration of hurt modifier is recommended to prevent/reduce fall damage
