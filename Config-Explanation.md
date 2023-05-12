@@ -89,7 +89,7 @@ BossName:
     commands: [] # recommended override, if not minion will execute same commands in Boss
     topRewards: [] # recommended override, if not minion will give same rewards as Boss
     minions: [] # recommended override to prevent minion spawning minion disaster
-    onSpawn: []
+    onSpawn: [] # recommended override
   displayHealth: "" # As of 1.19, this only works for minecraft:player. {HEALTH} => health value , {MAX_HEALTH} => maxHealth , {BAR} => health bar, example: "{HEALTH}/{MAX_HEALTH} {BAR}"
   movesByJumping: false # if true, boss will jump (jumpStrength) when it moves (like slime), configuration of hurt modifier is recommended to prevent/reduce fall damage
   onSpawn: # randomly selects 1 when Boss spawns
