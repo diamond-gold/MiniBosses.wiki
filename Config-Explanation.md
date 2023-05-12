@@ -11,7 +11,10 @@ BossName:
   attackRate: 10 # in ticks
   attackRange: 1.5 # players will take damage within range
   speed: 1
-  drops: 1;0;1;;100 2;0;1;;50 3;0;1;;25 # in the format: ID;Damage;Count;NBT hex/json;DropChance(1-100),space separate items
+  drops: # in the format: ID;Damage;Count;NBT hex/json;DropChance(1-100)
+  - stone;0;1;;100
+  - grass;0;1;;50
+  - dirt;0;1;;25
   respawnTime: 100 # in ticks, if negative Boss will not respawn automatically
   skin: # applicable only to minecraft:player
     Name: ""
@@ -19,8 +22,8 @@ BossName:
     CapeData: "" # skin cape hex
     GeometryName: ""
     GeometryData: "" # geometry hex/json
-  heldItem: "276;0;1;" # for display only, in the format: ID;Damage;Count;NBT hex/json
-  offhandItem: "276;0;1;" # for display only, in the format: ID;Damage;Count;NBT hex/json
+  heldItem: "276;0;1;" # cosmetic, in the format: ID;Damage;Count;NBT hex/json
+  offhandItem: "276;0;1;" # cosmetic, in the format: ID;Damage;Count;NBT hex/json
   scale: 1
   autoAttack: false # auto attack players when they are in range
   width: 1 # before scale is applied
@@ -50,7 +53,13 @@ BossName:
     canBeDeflected: true # player can change direction of projectile by attacking it, requires canBeAttacked to be true
     followNearest: false # follow the nearest player
     particle: minecraft:endrod # https://www.digminecraft.com/lists/particle_list_pe.php
-  armor: # will reduce damage taken
+    effects:
+    - id: poison
+      duration: 60
+      amplifier: 0
+      showParticles: true
+      ambient: false
+  armor: # will reduce damage taken, trigger enchantments etc
   - 310;0;1;0a000000 # ID;Damage;Count;NBT hex/json
   - 299;0;1;0a000000 # ID;Damage;Count;NBT hex/json
   - 300;0;1;0a000000 # ID;Damage;Count;NBT hex/json
@@ -76,9 +85,13 @@ BossName:
     health: 1 # optional override
     speed: 2 # optional override
     gravity: 0 # optional override
-    drops: "" # recommended override, if not minion will drop Boss drops
+    drops: [] # recommended override, if not minion will drop Boss drops
     commands: [] # recommended override, if not minion will execute same commands in Boss
     topRewards: [] # recommended override, if not minion will give same rewards as Boss
     minions: [] # recommended override to prevent minion spawning minion disaster
+    onSpawn: []
   displayHealth: "" # As of 1.19, this only works for minecraft:player. {HEALTH} => health value , {MAX_HEALTH} => maxHealth , {BAR} => health bar, example: "{HEALTH}/{MAX_HEALTH} {BAR}"
   movesByJumping: false # if true, boss will jump (jumpStrength) when it moves (like slime), configuration of hurt modifier is recommended to prevent/reduce fall damage
+  onSpawn: # randomly selects 1 when Boss spawns
+  - message {BOSS} spawned at {X} {Y} {Z} {WORLD}
+  - command say {BOSS} spawned at {X} {Y} {Z} {WORLD}
