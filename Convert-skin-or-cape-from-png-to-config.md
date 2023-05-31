@@ -2,7 +2,7 @@
 2. Copy png files to the same directory as the script
 2. Execute the script `php skin.php`
 3. It will create a text file for each png file
-4. Copy contents of text file(s) into config
+4. Copy contents of text file(s) into config `Skin` `Data` field
 ```php
 <?php
 function toHex($img) : string {
