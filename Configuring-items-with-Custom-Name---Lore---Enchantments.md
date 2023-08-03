@@ -19,7 +19,7 @@ Example unbreakable Diamond Sword named 'My Item' with Sharpness V Enchantment:
       3. Add `l` behind `LongTag` values
       4. Add `f` behind `FloatTag` values
       5. Add `d` behind `DoubleTag` values
-   3. Replace all spaces ` ` with underscore `_`
+   3. ~~Replace all spaces ` ` with underscore `_`~~ No longer required in v3.3+
 3. Paste the result value anywhere that accept item (For example `drops`)
 
 Example unbreakable Diamond Sword named 'My Item' with Sharpness V Enchantment:
